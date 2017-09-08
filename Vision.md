@@ -1,0 +1,2 @@
+# Welcome to the rabbit hole! #
+Vision programming is really difficult on its own, but doing so on a raspberry pi things get really hairy. Luckily, I did most of the hard work, figuring out how the basics work. So, let's take a dive down the rabbit hole.
