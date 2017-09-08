@@ -13,7 +13,7 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
-Once you've done that, you'll want to install a few things, git, Java and dos2unix.
+Once you've done that, you'll want to install a few things, git, Java, and dos2unix.
 ```
 sudo apt-get install git oracle-java8-jdk dos2unix
 ```
@@ -39,3 +39,14 @@ Now your Linux OS will understand the file, but we need to specify what OS we're
 
 Remove the two slashes at the beginning of the line, your file should now look like this: ![Picture](https://s3.amazonaws.com/screensteps_live/image_assets/assets/000/315/716/original/2fb99cf9-0931-45ea-b29c-4d3dfa7a1a5a.png?1484866530)
 Just not as colorful.
+
+Once you've done that, it's time to build the base project to install dependencies.
+```
+./gradelw build
+```
+Hopefully, when you run this, you'll get your project build.
+
+## Time to write your vision code ##
+Now that you have your raspberry pi ready to take your vision code, it's time to make your vision code using grip. The WPILib website already has a decent guide to this, so start out by reading the [introduction article](https://wpilib.screenstepslive.com/s/4485/m/24194/l/463566-introduction-to-grip). Then go ahead and learn about [game specific programming](https://wpilib.screenstepslive.com/s/4485/m/24194/l/683625-processing-images-from-the-2017-frc-game), and once you're done [generate the code](https://wpilib.screenstepslive.com/s/4485/m/24194/l/672730-generating-code-from-grip). When exporting the code, **make sure _NOT_ to use the VisionPipeline!**
+
+Now go ahead and put your newly generated code onto a flash drive and let's get ready to put in onto the pi.
