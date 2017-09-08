@@ -35,6 +35,7 @@ Then, once you're in your directory: we'll go ahead and build the base project. 
 dos2unix gradelw
 ```
 Now your Linux OS will understand the file, but we need to specify what OS we're going to build on. Go ahead and edit the file ``` nano build.gradle ``` and find the line that says:
-> //ext.buildtype = "arm-raspian" >
+> //ext.buildtype = "arm-raspian"
+
 Remove the two slashes at the beginning of the line, your file should now look like this: ![Picture](https://s3.amazonaws.com/screensteps_live/image_assets/assets/000/315/716/original/2fb99cf9-0931-45ea-b29c-4d3dfa7a1a5a.png?1484866530)
 Just not as colorful.
