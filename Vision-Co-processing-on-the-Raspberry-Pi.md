@@ -112,3 +112,66 @@ table.putDouble("Width", r1.width);
 table.putDouble("Height", r1.height);
 ```
 Now your values we be published so your robot can read them, you simply need to use the **getDouble** function for network tables to get the numbers posted.
+
+## Building your code again ##
+Once you have all your programming done, it's time to build it again. Just follow the final steps of section 1.
+```
+./gradelw build
+```
+It should build successfully if not, check the errors and resolve them.
+
+Now because this is sort of poorly written, the sh file for running your program isn't runnable. Go ahead and delete all output files except the zip, and unzip it
+```
+cd output
+rm CameraVision-all.jar libopencv_java310.so runCameraVision
+unzip CameraVision
+```
+
+Then you want to give global permission to the jar file
+```
+chmod 777 CameraVision-all.jar
+```
+
+## Making the vision program run on boot ##
+Once you have a working vision program you need to use your system controller to make it run on boot. First go into your systemd folder in etc.
+```
+cd /etc/systemd/
+```
+Then, copy your runCameraVison into the folder.
+```
+cp ~/VisionBuildSamples/Java/output/runCameraVision ./
+```
+Now, create a service file in the system folder.
+```
+cd system
+sudo touch runCameraVision.service
+```
+
+Then, edit the file
+```
+sudo nano runCameraVision.service
+```
+Then paste this into the file
+```
+[Unit]
+Description=Vision Code
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi
+ExecStart=/etc/systemd/runCameraVision
+
+[Install]
+WantedBy=multi-user.target
+```
+Once you've got that, go ahead and type into the console
+```
+sudo systemctl start runCameraVision
+```
+If that works, then you're almost done, type:
+```
+sudo systemctl enable runCameraVision
+```
+**You should be done, hopefully you made it!**
