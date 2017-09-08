@@ -50,3 +50,43 @@ Hopefully, when you run this, you'll get your project build.
 Now that you have your raspberry pi ready to take your vision code, it's time to make your vision code using grip. The WPILib website already has a decent guide to this, so start out by reading the [introduction article](https://wpilib.screenstepslive.com/s/4485/m/24194/l/463566-introduction-to-grip). Then go ahead and learn about [game specific programming](https://wpilib.screenstepslive.com/s/4485/m/24194/l/683625-processing-images-from-the-2017-frc-game), and once you're done [generate the code](https://wpilib.screenstepslive.com/s/4485/m/24194/l/672730-generating-code-from-grip). When exporting the code, **make sure _NOT_ to use the VisionPipeline!**
 
 Now go ahead and put your newly generated code onto a flash drive and let's get ready to put in onto the pi.
+
+## Changing the code ##
+The first thing you want to do is decide whether you want to have the camera connected to the raspberry pi, or the roboRIO. I'd personally recommend connecting it to the pi.
+### Connecting the camera to the pi ###
+This is the easier and more viable option. What you want to do is go into the source code
+> For Java: src/main/java/Main.java
+> For C++: src/main.cpp
+``` nano [pathfile] ```
+
+Then, go ahead and remove the comments for the **"USB Camera"** section. Your code now grabs the code from the camera connected to the USB of the raspberry pi.
+
+### Connecting the camera to the roboRIO ###
+This is the option I myself have not tried, so if you feel it's the better option you're mostly on your own.
+First, you want to start an mjpeg-stream from the roboRIO, so you can access it on the RIO.
+Then, you want to go back to the raspberry pi and edit the source file
+> For Java: src/main/java/Main.java
+> For C++: src/main.cpp
+``` nano [pathfile] ```
+
+Remove the comments on the HTTP camera section, and insert the URL for the stream from your roboRIO: ``` http://roborio-####-frc.local:@@@@/?action=stream ``` for the #'s, you want to put your team number. And for the @'s, you want to have the port you specified in your robot code for the mjpeg-stream.
+
+### Adding your vision code ###
+You want to copy your grip generated file into your source directory **(found above)**.
+Then, dependant on your language, you want to add some code to use the grip generated code.
+**For Java:**
+Add the following before the while loop:
+``` GripPipeline pipe = new GripPipeline(); ```
+Add the following inside the while loop, at the end:
+```
+pipe.process(inputImage);
+
+if(!pipe.filterContoursOutput().isEmpty())
+{
+	//Publish values here
+}
+```
+
+**For C++**
+I apologize, but I can't give you what code you're supposed to put in there, my team uses Java, but you can look at the Java code and try to make it work in C++. Good luck!
+
