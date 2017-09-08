@@ -1,6 +1,7 @@
 # Welcome to the rabbit hole! #
 Vision programming is really difficult on its own, but doing so on a raspberry pi things get really hairy. Luckily, I did most of the hard work, figuring out how the basics work. So, let's take a dive down the rabbit hole.
 
+
 ## Getting the pi setup ##
 So the first thing we're going to do is install the base OS: raspbian on the raspberry pi. If you don't know how to that, please follow [this article.](https://www.raspberrypi.org/documentation/installation/installing-images/)
 
@@ -46,10 +47,12 @@ Once you've done that, it's time to build the base project to install dependenci
 ```
 Hopefully, when you run this, you'll get your project build.
 
+
 ## Time to write your vision code ##
 Now that you have your raspberry pi ready to take your vision code, it's time to make your vision code using grip. The WPILib website already has a decent guide to this, so start out by reading the [introduction article](https://wpilib.screenstepslive.com/s/4485/m/24194/l/463566-introduction-to-grip). Then go ahead and learn about [game specific programming](https://wpilib.screenstepslive.com/s/4485/m/24194/l/683625-processing-images-from-the-2017-frc-game), and once you're done [generate the code](https://wpilib.screenstepslive.com/s/4485/m/24194/l/672730-generating-code-from-grip). When exporting the code, **make sure _NOT_ to use the VisionPipeline!**
 
 Now go ahead and put your newly generated code onto a flash drive and let's get ready to put in onto the pi.
+
 
 ## Changing the code ##
 The first thing you want to do is decide whether you want to have the camera connected to the raspberry pi, or the roboRIO. I'd personally recommend connecting it to the pi.
@@ -94,3 +97,18 @@ if(!pipe.filterContoursOutput().isEmpty())
 **For C++**
 I apologize, but I can't give you what code you're supposed to put in there, my team uses Java, but you can look at the Java code and try to make it work in C++. Good luck!
 
+
+## Adding network tables to your vision code ##
+So you get your values from the vision code, but it's probably nice to have them in the robot code. To do this we'll use network tables. Near the top of your program, after the declaration of your main function, add a new network table object. 
+``` NetworkTable table = NetworkTable.getTable("Vision"); ```
+That creates a folder called **Vision** in the network table, use this same line in the robot code to get from that same table.
+
+Now that you've established the table, go back to what we put in the code last, back inside the while loop. Then publish the values you get from your vision code.
+```
+//Publish values here
+table.putDouble("X", r1.x);
+table.putDouble("Y", r1.y);
+table.putDouble("Width", r1.width);
+table.putDouble("Height", r1.height);
+```
+Now your values we be published so your robot can read them, you simply need to use the **getDouble** function for network tables to get the numbers posted.
