@@ -12,3 +12,15 @@ Once you have raspbian installed, make sure you update all your packages.
 sudo apt-get update
 sudo apt-get upgrade
 ```
+
+Once you've done that, you'll want to install a few things, git and Java.
+```
+sudo apt-get install git oracle-java8-jdk
+```
+Accept the download, and let it install.
+
+Once you've done that, go ahead and clone the git repo for running GRIP on a coprocessor
+```
+git clone https://github.com/wpilibsuite/VisionBuildSamples.git
+```
+Then if you type ``` ls ``` into your console, you should see a new folder called **VisionBuildSamples**.
