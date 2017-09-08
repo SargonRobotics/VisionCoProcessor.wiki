@@ -55,9 +55,11 @@ Now go ahead and put your newly generated code onto a flash drive and let's get 
 The first thing you want to do is decide whether you want to have the camera connected to the raspberry pi, or the roboRIO. I'd personally recommend connecting it to the pi.
 ### Connecting the camera to the pi ###
 This is the easier and more viable option. What you want to do is go into the source code
-> For Java: src/main/java/Main.java
-> For C++: src/main.cpp
-``` nano [pathfile] ```
+```
+For Java: src/main/java/Main.java
+For C++: src/main.cpp
+nano [pathfile]
+```
 
 Then, go ahead and remove the comments for the **"USB Camera"** section. Your code now grabs the code from the camera connected to the USB of the raspberry pi.
 
@@ -65,9 +67,11 @@ Then, go ahead and remove the comments for the **"USB Camera"** section. Your co
 This is the option I myself have not tried, so if you feel it's the better option you're mostly on your own.
 First, you want to start an mjpeg-stream from the roboRIO, so you can access it on the RIO.
 Then, you want to go back to the raspberry pi and edit the source file
-> For Java: src/main/java/Main.java
-> For C++: src/main.cpp
-``` nano [pathfile] ```
+```
+For Java: src/main/java/Main.java
+For C++: src/main.cpp
+nano [pathfile]
+```
 
 Remove the comments on the HTTP camera section, and insert the URL for the stream from your roboRIO: ``` http://roborio-####-frc.local:@@@@/?action=stream ``` for the #'s, you want to put your team number. And for the @'s, you want to have the port you specified in your robot code for the mjpeg-stream.
 
